@@ -12,6 +12,7 @@ To build the Draw Tool, we need :
 6. Database -> Postgres(neon-Db)
 7. ORM -> Prisma
 8. Turborepo (npx create-turbo@latest)
+9. jsonwebtoken(jwt) -> for authentication
 
 ## Project Setup (pnpm)
 
@@ -20,3 +21,15 @@ To build the Draw Tool, we need :
 
 - initialize `tsconfig.json` in both http-backend and ws-backend, to avoid code duplication mannually create tsconfig.json and then we can extend it in both http-backend and ws-backend via `packages` folder from `base.json`
 - note : if your using npm as a package manager then you have to write `*` in the package.json file in both http-backend and ws-backend folder to avoid any errors while running the project `"@repo/typescript-config": "*"`, star means its picking up the version from same-package instead of installing it from npm registry.
+
+- `http-backend` -> contains all the http routes and controllers
+- signUp -> /signup
+- login -> /login
+- createRoom -> /room
+- middleware
+- @types/express
+- (send the token to the query params)
+
+- ws-backend -> also needs to authenticate the user using the token sent in the query params (pnpm add jsonwebtoken @types/jsonwebtoken)
+- if the token is valid then only the user should be able to join the room
+- if the token is invalid then the user should not be able to join the room
