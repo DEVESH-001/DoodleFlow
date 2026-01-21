@@ -1,7 +1,7 @@
 // https://www.npmjs.com/package/ws
 import jwt from "jsonwebtoken";
 import { WebSocketServer } from "ws";
-import { JWT_SECRET } from "./config";
+import { JWT_SECRET } from "@repo/backend-common/config"; //this config is imported from the backend-common package
 
 const ws = new WebSocketServer({ port: 8080 });
 

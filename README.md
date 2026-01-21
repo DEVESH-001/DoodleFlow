@@ -33,3 +33,8 @@ To build the Draw Tool, we need :
 - ws-backend -> also needs to authenticate the user using the token sent in the query params (pnpm add jsonwebtoken @types/jsonwebtoken)
 - if the token is valid then only the user should be able to join the room
 - if the token is invalid then the user should not be able to join the room
+
+`backend-common`
+
+- it contains common code that is used in both http-backend and ws-backend
+- create a common package in `packages/common` where we can add zod schema & JWT secret(pnpm add @types/node)
