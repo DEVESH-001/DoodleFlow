@@ -7,23 +7,41 @@ import {
   SignInSchema,
   CreateRoomSchema,
 } from "@repo/common/types";
+import { prismaClient } from "@repo/db/client";
 
 const app = express();
 
-app.post("/signin", (req, res) => {});
+app.post("/signin", (req, res) => {
+  const data = SignInSchema.safeParse(req.body);
+  if (!data.success) {
+    res.json({ message: "Incorrect credentials" });
+    return;
+  }
+  //
+});
 
 app.post("/signup", (req, res) => {
   const data = CreateUserSchema.safeParse(req.body);
   if (!data.success) {
-    return res.json({ message: "Incorrect credentials" });
+    res.json({ message: "Incorrect credentials" });
+    return;
   }
-  const userId = 1;
-  const token = jwt.sign({ userId }, JWT_SECRET);
-  res.send(token);
+  // create user in db
+  const user = prismaClient.user.create({
+    data: {
+      // email: data.data.email,
+      password: data.data.password,
+    },
+  });
 });
 
 app.post("/room", middleware, (req, res) => {
-  res.send("room");
+  const data = CreateRoomSchema.safeParse(req.body); //validate the req body
+  if (!data.success) {
+    res.json({ message: "Incorrect room name" });
+  }
+  return;
+  // create room in db
 });
 
 app.listen(3001, () => {

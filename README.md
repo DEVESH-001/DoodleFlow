@@ -22,6 +22,8 @@ To build the Draw Tool, we need :
 - initialize `tsconfig.json` in both http-backend and ws-backend, to avoid code duplication mannually create tsconfig.json and then we can extend it in both http-backend and ws-backend via `packages` folder from `base.json`
 - note : if your using npm as a package manager then you have to write `*` in the package.json file in both http-backend and ws-backend folder to avoid any errors while running the project `"@repo/typescript-config": "*"`, star means its picking up the version from same-package instead of installing it from npm registry.
 
+## Note : whenever we create a package we have to export it in the package.json file
+
 - `http-backend` -> contains all the http routes and controllers
 - signUp -> /signup
 - login -> /login
@@ -38,3 +40,6 @@ To build the Draw Tool, we need :
 
 - it contains common code that is used in both http-backend and ws-backend
 - create a common package in `packages/common` where we can add zod schema & JWT secret(pnpm add @types/node)
+
+- create a `db` folder in `packages` folder to store all the prisma related files
+- initialize prisma in the db folder (pnpm prisma init)
